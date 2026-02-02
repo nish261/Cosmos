@@ -55,9 +55,9 @@ struct TaskOracle {
     let trapWarning: String?
     
     static func generate(tasks: [CosmicTask], user: User?) -> TaskOracle {
-        let completedCount = tasks.filter { !$0.isCompleted }.count
-        let totalTime = tasks.filter { !$0.isCompleted }.reduce(0) { $0 + $1.timeEstimate }
-        let avgAlignment = tasks.filter { !$0.isCompleted }.map { $0.essenceAlignment }.reduce(0, +) / Double(max(tasks.count, 1))
+        let pendingTasks = tasks.filter { !$0.isCompleted }
+        let totalTime = pendingTasks.reduce(0) { $0 + $1.timeEstimate }
+        let avgAlignment = pendingTasks.map { $0.essenceAlignment }.reduce(0, +) / Double(max(pendingTasks.count, 1))
         
         let freeTimeEarned = Double(totalTime) * avgAlignment / 60.0
         

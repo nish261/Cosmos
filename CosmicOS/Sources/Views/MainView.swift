@@ -64,19 +64,20 @@ struct DashboardView: View {
 struct HeaderView: View {
     @Binding var showingSettings: Bool
     @StateObject private var userStore = UserStore.shared
-    
+    @EnvironmentObject var taskStore: TaskStore
+
     var body: some View {
         HStack {
             // Essence Symbol
             Text(userStore.currentUser?.essenceSymbol ?? "☉")
                 .font(.title2)
-            
+
             Text("COSMIC OS")
                 .font(.system(.headline, design: .serif))
                 .foregroundColor(.cosmicGold)
-            
+
             Spacer()
-            
+
             Button(action: { showingSettings.toggle() }) {
                 Image(systemName: "gearshape.fill")
                     .foregroundColor(.cosmicAccent)
@@ -84,6 +85,10 @@ struct HeaderView: View {
             .buttonStyle(PlainButtonStyle())
         }
         .padding()
+        .sheet(isPresented: $showingSettings) {
+            SettingsView()
+                .environmentObject(taskStore)
+        }
     }
 }
 

@@ -3,11 +3,16 @@ import SwiftUI
 @main
 struct CosmicOSApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    
+
     var body: some Scene {
         Settings {
             EmptyView()
         }
+    }
+
+    init() {
+        // Hide dock icon (menu bar app only)
+        NSApp.setActivationPolicy(.accessory)
     }
 }
 
