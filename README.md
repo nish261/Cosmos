@@ -1,165 +1,204 @@
-# Cosmic OS
+# ☉ Cosmic OS
 
-A personal astrological operating system for macOS — menu bar app that combines Vedic astrology, Western astrology, I Ching, Tarot, and productivity tracking.
+A personal operating system aligned with your cosmic essence. macOS menu bar app integrating astrology, I Ching, Tarot, and planetary hours for intentional living.
 
-## Project Structure
+**Status:** Phase 2 Complete - Fully Functional MVP ✅
 
-```
-CosmicOS/
-├── Sources/
-│   ├── CosmicOSApp.swift          # Main app entry point
-│   ├── Models/
-│   │   ├── User.swift              # User, BirthInfo, EssenceProfile, Planet enums
-│   │   ├── Task.swift              # CosmicTask, TaskCategory, TaskOracle
-│   │   └── Oracle.swift            # DailyOracle, MoonPhase
-│   ├── Views/
-│   │   ├── MainView.swift          # Main popover view and dashboard
-│   │   ├── OnboardingView.swift    # Birth details input and chart calculation
-│   │   └── Components/
-│   │       ├── OracleCard.swift    # Daily oracle display
-│   │       ├── TasksSection.swift  # Task management and oracle
-│   │       └── EnergySection.swift # Energy tracking and focus timer
-│   ├── Stores/
-│   │   └── UserStore.swift         # State management for User, Tasks, Oracle
-│   └── Services/
-│       └── AstrologyService.swift  # Chart calculations (placeholder for Swiss Ephemeris)
-├── Resources/
-└── Info.plist
-```
+---
 
-## Building the Project
+## What It Does
+
+Cosmic OS helps you:
+- Understand your cosmic essence (Sun, Moon, Mars, Mercury, Jupiter, Venus, or Saturn type)
+- Receive daily personalized oracle guidance
+- Manage tasks aligned with your essence
+- Track energy and earn free time through aligned work
+- Access I Ching, Tarot, and Planetary Hours for guidance
+- Use focus timer for deep work sessions
+
+---
+
+## Features
+
+### 🌟 Core System
+- **7 Essence Types** with unique strengths, traps, and guidance
+- **Daily Oracle** personalized to your essence
+- **Task Management** with essence alignment scoring
+- **Energy Tracking** with visual bar (work depletes, completion earns)
+- **Free Time System** - `work time × essence alignment = earned free time`
+- **Focus Timer** - Pomodoro (25/50 min) with progress circle
+
+### 🔮 Cosmic Tools
+- **☽ Moon Phases** - 8 phases with action guidance
+- **☯ I Ching** - 64 hexagrams with changing lines & transformations
+- **🎴 Tarot** - Full 78-card deck, single + 3-card spreads, reversals
+- **⏰ Planetary Hours** - Current hour + full day schedule
+
+### ⚙️ App Features
+- **Menu Bar App** - No dock icon, always accessible
+- **Settings** - View stats, reset data
+- **Data Persistence** - Everything saved locally
+- **Dark Cosmic Theme** - Beautiful purple/gold UI
+
+---
+
+## Installation
 
 ### Requirements
 - macOS 13.0+ (Ventura or later)
-- Xcode 15.0+
-- Swift 5.9+
+- Swift 5.9+ (pre-installed on macOS)
 
-### Setup
+### Build from Source
 
-1. **Open in Xcode:**
-   ```bash
-   open cosmic-os/
-   ```
-   
-   Then use Xcode's "Add Package" to create a new project, or:
+```bash
+# Clone the repo
+git clone https://github.com/nish261/Cosmos.git
+cd Cosmos
 
-2. **Create Xcode Project Manually:**
-   - Open Xcode
-   - File → New → Project
-   - Choose "macOS → App"
-   - Name: CosmicOS
-   - Interface: SwiftUI
-   - Language: Swift
-   - Copy all files from `CosmicOS/Sources/` into your project
+# Build
+swift build
 
-3. **Build and Run:**
-   - Select "My Mac" as the target
-   - Press Cmd+R to build and run
-   - The app will appear in your menu bar as a ☉ icon
+# Run
+swift run
+```
 
-## Current Implementation Status
+App will appear in your menu bar as a sun icon ☉
 
-### ✅ Phase 1: MVP (Completed)
-- [x] Menu bar app structure
-- [x] Onboarding flow (birth details input)
-- [x] Essence type calculation (simplified)
-- [x] Essence profile display
-- [x] Daily oracle generation
-- [x] Task management
-- [x] Task oracle (completion forecasts + consequences)
-- [x] Energy tracking
-- [x] Free time calculation
-- [x] Pomodoro timer (25/50 min sessions)
-- [x] Moon phase display
+---
 
-### 🚧 Phase 2: Cosmic Integration (Next)
-- [ ] I Ching integration
-- [ ] Tarot card integration
-- [ ] Swiss Ephemeris integration for real chart calculations
-- [ ] Planetary transits calculation
-- [ ] Planetary hours
-- [ ] Vedic dasha periods
+## Usage
 
-### 📋 Phase 3: Intelligence (Future)
-- [ ] Claude API integration for AI guidance
-- [ ] Pattern recognition across tasks and energy
-- [ ] Smart recommendations
+### First Launch
+1. Click sun icon in menu bar
+2. Enter your birth details (name, date, time, location)
+3. Click "Calculate My Chart"
+4. Click "Reveal My Essence"
+5. Explore your dashboard
 
-### 🎨 Phase 4: Polish (Future)
-- [ ] Export functionality (PDF/image)
-- [ ] Historical stats and insights
-- [ ] Settings panel
-- [ ] Custom themes
-- [ ] iOS companion app
+### Daily Workflow
+1. **Morning:** Read your daily oracle
+2. **Plan:** Add tasks for the day
+3. **Check Oracle:** Click crystal ball 🔮 to see forecasts
+4. **Work:** Start focus timer, complete tasks
+5. **Track:** Watch energy deplete and free time accumulate
+6. **Evening:** Check stats and plan tomorrow
 
-## Key Features
+### Cosmic Guidance
+- **☽ Moon** - Check lunar phase for timing guidance
+- **☯ I Ching** - Cast hexagram for deeper wisdom
+- **🎴 Tarot** - Draw cards for insight
+- **⏰ Hours** - See which planetary hour favors what activities
 
-### Essence Types
-Seven planetary essence types with unique profiles:
-- **Sun**: The Creator-Leader
-- **Moon**: The Intuitive Nurturer
-- **Mars**: The Warrior-Doer
-- **Mercury**: The Connector-Thinker
-- **Jupiter**: The Optimist-Expander
-- **Venus**: The Artist-Lover
-- **Saturn**: The Builder-Master
+---
 
-Each type has:
-- Unique strengths and traps
-- Personalized oracle messages
-- Essence-aligned task recommendations
+## Documentation
 
-### Task Oracle
-Provides forecasts for:
-- Energy expenditure
-- Essence alignment score
-- Cosmic weather timing
-- Free time unlocked
-- Skip consequences with essence-specific warnings
+- **[FEATURES.md](FEATURES.md)** - Complete feature list
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** - Technical architecture
+- **[TODO.md](TODO.md)** - Roadmap & Phase 3 plans
+- **[PHASE2_COMPLETE.md](PHASE2_COMPLETE.md)** - Phase 2 summary
+- **[TEST_CHECKLIST.md](TEST_CHECKLIST.md)** - Testing guide
 
-### Energy System
-- Dynamic energy tracking based on work time
-- Energy depletes with focus sessions
-- Resets daily
-- Visual feedback (green → yellow → red)
+---
 
-### Free Time Unlocking
-- Formula: `Work time × essence alignment = free time earned`
-- Higher essence alignment = more free time
-- Gamified productivity without guilt
+## Architecture
 
-## Technical Notes
+- **Language:** Swift 5.9+
+- **Framework:** SwiftUI
+- **State:** Combine (@Published, @ObservableObject)
+- **Persistence:** UserDefaults
+- **Menu Bar:** NSStatusBar + NSPopover
+- **No Dependencies** (pure Swift)
 
-### Simplified Calculations (MVP)
-Current version uses simplified placeholder logic for:
-- Essence type determination (based on birth day)
-- Moon phase (based on day of month)
-- Task essence alignment (randomized 0.3-1.0)
+**File Structure:**
+```
+CosmicOS/Sources/
+├── Models/          # Data models (User, Task, Oracle, IChing, Tarot)
+├── Views/           # SwiftUI views
+│   └── Components/  # Reusable components
+├── Stores/          # State management (UserStore, TaskStore, OracleStore)
+└── Services/        # Business logic (AstrologyService, VedAstroService, etc.)
+```
 
-### Future: Real Ephemeris
-Will integrate Swiss Ephemeris library for:
-- Accurate Vedic (sidereal) calculations
-- Accurate Western (tropical) calculations
-- Real-time planetary transits
-- Precise moon phases
-- Dasha period calculations
+---
 
-## Development
+## Roadmap
 
-### Adding New Essence Messages
-Edit `Models/Oracle.swift` → `generateMessages(for:)`
+### ✅ Phase 1 (Complete)
+- Menu bar app
+- Onboarding
+- 7 essence types
+- Task management
+- Energy tracking
+- Focus timer
+- Moon phases
 
-### Adding New Task Categories
-Edit `Models/Task.swift` → `TaskCategory` enum
+### ✅ Phase 2 (Complete)
+- I Ching (64 hexagrams)
+- Tarot (78 cards)
+- Planetary Hours
+- Settings panel
+- Complete documentation
 
-### Customizing Timer Durations
-Edit `Views/Components/EnergySection.swift` → `FocusTimerView` → `durations` array
+### 🚧 Phase 3 (Next)
+- **Real Chart Calculations** via VedAstro API
+- **AI Guidance** via Claude API
+- **Historical Tracking** with Core Data
+- **Expanded Views** (larger dashboard)
+- **Export Features** (PDF reports)
+
+---
+
+## Known Limitations
+
+This is an MVP with simplified calculations:
+- Essence based on birth day only (not full chart)
+- Moon phase approximated (not astronomically precise)
+- Planetary hours use fixed 12-hour day/night
+- Task essence alignment is randomized
+- No historical data tracking
+
+Phase 3 will add real Vedic/Western astrology calculations.
+
+---
+
+## Screenshots
+
+*(Coming soon - run the app to see it in action!)*
+
+---
+
+## Contributing
+
+Not currently accepting contributions (personal project in active development).
+
+---
 
 ## License
 
-Proprietary — All rights reserved.
+Personal project - All rights reserved.
+
+---
 
 ## Credits
 
-Built for Nishchal Asri
-Concept based on Gurdjieff's essence types + practical astrology
+**Built by:** Nishchal
+**Built with:** Claude Code (Claude Sonnet 4.5)
+**Date:** February 2026
+**Version:** 1.0.0 (Phase 2)
+
+**Astrological Data:** VedAstro API (vedastro.org)
+**I Ching Translations:** Traditional interpretations
+**Tarot Meanings:** Rider-Waite tradition
+
+---
+
+## Support
+
+For bugs or feature requests, open an issue on [GitHub](https://github.com/nish261/Cosmos/issues).
+
+---
+
+**"We see clearly. We move through chaos. We transform completely. We stay grounded."**
+
+☉ Cosmic OS - Your personal cosmic operating system.
