@@ -40,37 +40,52 @@ struct CosmicToolsBar: View {
     @State private var showingMoon = false
     @State private var showingIChing = false
     @State private var showingTarot = false
-    
+    @State private var showingPlanetaryHours = false
+
     var body: some View {
-        HStack(spacing: 16) {
-            CosmicToolButton(
-                icon: "☽",
-                label: "Moon",
-                action: { showingMoon.toggle() }
-            )
-            
-            CosmicToolButton(
-                icon: "☯",
-                label: "I Ching",
-                action: { showingIChing.toggle() }
-            )
-            
-            CosmicToolButton(
-                icon: "🎴",
-                label: "Tarot",
-                action: { showingTarot.toggle() }
-            )
+        VStack(spacing: 12) {
+            HStack(spacing: 16) {
+                CosmicToolButton(
+                    icon: "☽",
+                    label: "Moon",
+                    action: { showingMoon.toggle() }
+                )
+
+                CosmicToolButton(
+                    icon: "☯",
+                    label: "I Ching",
+                    action: { showingIChing.toggle() }
+                )
+
+                CosmicToolButton(
+                    icon: "🎴",
+                    label: "Tarot",
+                    action: { showingTarot.toggle() }
+                )
+            }
+
+            HStack(spacing: 16) {
+                CosmicToolButton(
+                    icon: "⏰",
+                    label: "Hours",
+                    action: { showingPlanetaryHours.toggle() }
+                )
+
+                Spacer()
+                    .frame(maxWidth: .infinity)
+            }
         }
         .sheet(isPresented: $showingMoon) {
             MoonPhaseView()
         }
         .sheet(isPresented: $showingIChing) {
-            Text("I Ching - Coming Soon")
-                .frame(width: 400, height: 500)
+            IChingView()
         }
         .sheet(isPresented: $showingTarot) {
-            Text("Tarot - Coming Soon")
-                .frame(width: 400, height: 500)
+            TarotView()
+        }
+        .sheet(isPresented: $showingPlanetaryHours) {
+            PlanetaryHoursView()
         }
     }
 }
